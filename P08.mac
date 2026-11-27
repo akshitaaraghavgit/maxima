@@ -1,0 +1,9 @@
+/* P08: Gram-Schmidt Orthogonalization and Orthonormal Basis */
+load("eigen")$
+
+V: [[1, 1, 0], [1, 0, 1], [0, 1, 1]]$
+
+orth_basis: gramschmidt(V)$
+orthonormal_basis: radcan(map(lambda([u], u / sqrt(u . u)), orth_basis))$
+
+display(V, orth_basis, orthonormal_basis)$

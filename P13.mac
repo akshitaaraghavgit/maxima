@@ -1,0 +1,8 @@
+/* P13: Curl of a Vector Field */
+load("vect")$
+scalefactors([x, y, z])$
+
+F: [x*y^2, 2*x^2*y*z, -3*y*z^2]$
+curl_F: ev(express(curl(F)), diff)$
+
+display(F, curl_F)$

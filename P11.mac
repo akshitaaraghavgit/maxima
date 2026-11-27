@@ -1,0 +1,8 @@
+/* P11: Gradient of a Scalar Field */
+load("vect")$
+scalefactors([x, y, z])$
+
+f: x^2*y + y*z^3 + 3*x*z$
+grad_f: ev(express(grad(f)), diff)$
+
+display(f, grad_f)$

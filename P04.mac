@@ -1,0 +1,21 @@
+/* P04: Gauss Elimination Method (Homogeneous & Non-Homogeneous Systems) */
+vars: [x, y, z]$
+
+print("=== 1. Non-Homogeneous System: A*X = B ===")$
+A: matrix([1, 2, 1], [2, 5, 1], [1, 1, 3])$
+B: matrix([4], [7], [7])$
+aug1: addcol(A, B)$
+U1: echelon(aug1)$
+z_val: U1[3][4] / U1[3][3]$
+y_val: (U1[2][4] - U1[2][3]*z_val) / U1[2][2]$
+x_val: (U1[1][4] - U1[1][2]*y_val - U1[1][3]*z_val) / U1[1][1]$
+sol_nonhom: [x = x_val, y = y_val, z = z_val]$
+display(aug1, U1, sol_nonhom)$
+
+print("=== 2. Homogeneous System: H*X = 0 ===")$
+H: matrix([1, 2, -1], [2, 5, 1], [1, 3, 2])$
+aug2: addcol(H, zeromatrix(3, 1))$
+U2: echelon(aug2)$
+eqs2: makelist(sum(U2[i][j]*vars[j], j, 1, 3) = U2[i][4], i, 1, 3)$
+sol_hom: linsolve(eqs2, vars)$
+display(aug2, U2, sol_hom)$

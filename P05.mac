@@ -1,0 +1,20 @@
+/* P05: Gauss-Jordan Method for Homogeneous Linear Equations */
+load("linearalgebra")$
+
+A: matrix([1, 2, -1], [2, 5, 1], [1, 3, 2])$
+aug: addcol(A, zeromatrix(3, 1))$
+
+/* Reduce augmented matrix to Reduced Row Echelon Form (RREF) */
+R: echelon(aug)$
+for i: 1 thru length(R) do (
+  p: 0,
+  for j: 1 thru length(R[1]) while p = 0 do if R[i][j] # 0 then p: j,
+  if p > 0 then
+    for k: 1 thru i - 1 do R: rowop(R, k, i, R[k][p])
+)$
+
+vars: [x, y, z]$
+eqs: makelist(sum(R[i][j]*vars[j], j, 1, 3) = R[i][4], i, 1, 3)$
+sol: linsolve(eqs, vars)$
+
+display(aug, R, sol)$

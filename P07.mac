@@ -1,0 +1,26 @@
+/* P07: Linear Dependence, Linear Combination, and Transition Matrix */
+
+print("=== 1. Linear Dependence Check ===")$
+S: transpose(matrix([1, 1, 0], [1, 0, 1], [2, 1, 1]))$
+is_dependent: is(rank(S) < length(S[1]))$
+display(S, rank(S), is_dependent)$
+
+print("=== 2. Target Vector & Matrix as Linear Combination ===")$
+B1: transpose(matrix([1, 1, 0], [1, 0, 1], [0, 1, 1]))$
+target_vec: matrix([4], [3], [5])$
+coeffs_vec: invert(B1) . target_vec$
+display(B1, target_vec, coeffs_vec)$
+
+M1: matrix([1, 0], [0, 0])$
+M2: matrix([0, 1], [1, 0])$
+M3: matrix([0, 0], [0, 1])$
+T_mat: matrix([3, 4], [4, -2])$
+eqs_mat: flatten(args(c1*M1 + c2*M2 + c3*M3 - T_mat))$
+coeffs_mat: linsolve(eqs_mat, [c1, c2, c3])$
+display(T_mat, coeffs_mat)$
+
+print("=== 3. Transition Matrix Between Two Bases ===")$
+B2: transpose(matrix([1, 0, 0], [1, 1, 0], [1, 1, 1]))$
+P_B1_to_B2: invert(B2) . B1$
+P_B2_to_B1: invert(B1) . B2$
+display(B1, B2, P_B1_to_B2, P_B2_to_B1)$

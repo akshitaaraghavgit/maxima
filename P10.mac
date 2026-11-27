@@ -1,0 +1,22 @@
+/* P10: Message Encoding and Decoding using a Nonsingular Matrix */
+load("stringproc")$
+
+msg: "Linear Algebra is fun"$
+nums: map(cint, charlist(msg))$
+
+E: matrix([1, 2, 1], [0, 1, 2], [1, 3, 4])$
+detE: determinant(E)$
+
+/* Group message into 3-row numerical blocks */
+blocks: makelist([nums[3*i - 2], nums[3*i - 1], nums[3*i]], i, 1, length(nums)/3)$
+P_mat: transpose(apply(matrix, blocks))$
+
+/* Encode and Decode */
+C_mat: E . P_mat$
+E_inv: invert(E)$
+D_mat: E_inv . C_mat$
+
+decoded_nums: flatten(args(transpose(D_mat)))$
+decoded_msg: apply(sconcat, map(ascii, decoded_nums))$
+
+display(msg, E, detE, P_mat, C_mat, E_inv, D_mat, decoded_msg)$

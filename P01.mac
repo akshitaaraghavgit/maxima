@@ -1,0 +1,16 @@
+/* P01: Vectors and Matrices - Transpose and Conjugate Transpose */
+load("eigen")$
+
+v: matrix([1], [2], [3])$
+A: matrix([1, 2, 3], [4, 5, 6])$
+
+cv: matrix([1 + %i], [2 - 3*%i], [4*%i])$
+cA: matrix([1 + %i, 2 - %i], [3, 4 + 2*%i])$
+
+print("=== Transpose of Real Vector and Matrix ===")$
+display(v, transpose(v))$
+display(A, transpose(A))$
+
+print("=== Conjugate Transpose of Complex Vector and Matrix ===")$
+display(cv, ctranspose(cv))$
+display(cA, ctranspose(cA))$

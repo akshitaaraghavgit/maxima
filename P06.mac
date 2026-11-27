@@ -1,0 +1,11 @@
+/* P06: Basis of Column Space, Null Space, Row Space, and Left Null Space */
+load("linearalgebra")$
+
+A: matrix([1, 2, 3, 1], [2, 4, 6, 2], [1, 1, 2, 3])$
+
+col_space: columnspace(A)$
+null_space: nullspace(A)$
+row_space: columnspace(transpose(A))$
+left_null_space: nullspace(transpose(A))$
+
+display(A, col_space, null_space, row_space, left_null_space)$

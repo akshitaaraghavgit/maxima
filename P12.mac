@@ -1,0 +1,8 @@
+/* P12: Divergence of a Vector Field */
+load("vect")$
+scalefactors([x, y, z])$
+
+F: [x^2*y, 2*y*z^2, x*z^3]$
+div_F: ev(express(div(F)), diff)$
+
+display(F, div_F)$

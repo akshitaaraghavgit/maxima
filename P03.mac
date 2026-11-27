@@ -1,0 +1,10 @@
+/* P03: Cofactors, Determinant, Adjoint, and Inverse of a Matrix */
+A: matrix([1, 2, 3], [0, 4, 5], [1, 0, 6])$
+n: length(A)$
+
+C: genmatrix(lambda([i, j], (-1)^(i + j) * determinant(minor(A, i, j))), n, n)$
+detA: determinant(A)$
+adjA: adjoint(A)$
+invA: invert(A)$
+
+display(A, C, detA, adjA, invA)$

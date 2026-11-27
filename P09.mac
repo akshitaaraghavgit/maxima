@@ -1,0 +1,19 @@
+/* P09: Eigenvalues, Eigenvectors, Diagonalizability, and Cayley-Hamilton Theorem */
+load("eigen")$
+
+A: matrix([1, 2, 0], [2, 1, 0], [0, 0, 3])$
+n: length(A)$
+
+evals: eigenvalues(A)$
+evecs: eigenvectors(A)$
+
+/* Modal matrix P from eigenvectors; diagonalizable iff rank(P) = n */
+P: apply(addcol, map(lambda([v], transpose(matrix(v))), apply(append, evecs[2])))$
+is_diagonalizable: is(rank(P) = n)$
+D: invert(P) . A . P$
+display(A, evals, evecs, P, is_diagonalizable, D)$
+
+/* Cayley-Hamilton Theorem Verification */
+p: expand(charpoly(A, lam))$
+CH: sum(coeff(p, lam, k) * (A^^k), k, 1, n) + coeff(p, lam, 0) * ident(n)$
+display(p, CH)$
